@@ -9,9 +9,8 @@
 - ip_pat（经 main() 端到端）：IPv4/IPv6 命中、URL:端口、误报反例、敏感词优先于 IP
 
 运行（均在仓库根目录执行）：
-  python3 -m unittest discover -s tests -v      # 或 python3 -m unittest tests.test_pr_gate -v
-  python3 -m pytest tests/test_pr_gate.py       # 如已安装 pytest
-  # 在 tests/ 目录内则直接：python3 test_pr_gate.py
+  python3 -m unittest discover -s .github/tests -v
+  python3 -m pytest .github/tests/test_pr_gate.py  # 如已安装 pytest
 """
 import contextlib
 import importlib.util
@@ -23,9 +22,8 @@ import sys
 import tempfile
 import unittest
 
-REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-GATE_PATH = os.path.join(REPO_ROOT, ".github", "scripts", "pr_gate.py")
+GITHUB_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GATE_PATH = os.path.join(GITHUB_DIR, "scripts", "pr_gate.py")
 
 
 def _load_gate():
@@ -139,14 +137,14 @@ def run_gate(repo_path, extra=()):
 
 # ---------------- skip / 豁免口径 ----------------
 class SkipPartsTest(unittest.TestCase):
-    """tests/ 为门禁自身用例（含伪密钥样本），须整体豁免出扫描范围。"""
+    """门禁自身用例包含伪密钥，示例测试仍需扫描。"""
 
     def test_gate_own_tests_dir_is_skipped(self):
-        self.assertTrue(gate.skip("tests/test_pr_gate.py"))
-        self.assertTrue(gate.skip("tests/helper.py"))
+        self.assertTrue(gate.skip(".github/tests/test_pr_gate.py"))
 
     def test_normal_paths_not_skipped(self):
         self.assertFalse(gate.skip("samples/robot/demo.py"))
+        self.assertFalse(gate.skip("samples/robot/tests/test_demo.py"))
         self.assertFalse(gate.skip("README.md"))
 
 

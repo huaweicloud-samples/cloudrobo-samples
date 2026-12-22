@@ -1,0 +1,9 @@
+id: robotwin-policy-evaluation
+title: RoboTwin 评测桥接
+summary: 通过桥接层在 RoboTwin 2.0 中评测 CloudRobo 远端模型。
+maturity: runnable
+tags: [robotwin, simulation, evaluation]
+cloudrobo_version: ""
+dependencies: [RoboTwin 2.0, Python 3.10, CloudRobo 模型服务]
+hardware: [GPU]
+maintainers: []

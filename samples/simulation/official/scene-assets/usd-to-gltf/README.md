@@ -8,6 +8,12 @@
 
 在装有 **Isaac Sim 5.1.0**（Windows、Linux 均可）的机器上运行转换脚本，生成 glTF 文件后导入 ME。
 
+在本示例目录中，从 Isaac Sim 的 Python 环境执行。将输入文件和输出目录替换为实际路径，输出目录请选择可清理的专用目录。
+
+```bash
+python ConvertUSD2GLTF.py --input /path/to/scene.usd --output /path/to/export
+```
+
 ### 使用限制
 
 - **显卡驱动**：595.x 驱动与 Isaac Sim 5.1.0 存在兼容性问题。

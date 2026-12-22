@@ -49,38 +49,40 @@ RoboTwin 2.0 官方评测脚本使用 WS，华为云 CloudRobo 远端世界模�
 
 我们除了提供桥接层程序之外，还额外提供缓存文件可用于重现我们的榜单成绩：
 
-````text
-robotwin/
-└── robotwin_bridge/
-    ├── README.md               使用说明
-    ├── main.py                 入口
-    ├── server.py               服务端桥接
-    ├── policy_client.py        推理客户端
-    ├── ws_client.py            WS/WSS 客户端
-    ├── requirements.txt        依赖清单
-    ├── start.sh                启动脚本
-    ├── models/                 模型适配层
-    │   ├── __init__.py         注册表
-    │   └── cloudrobo_wm.py     格式转换
-    └── robotwin_cache/
-        ├── clean_seen.jsonl    clean 缓存文件
-        └── random_unseen.jsonl random 缓存文件
-````
+```text
+robotwin-policy-evaluation/
+├── README.md
+├── manifest.yaml
+└── project/
+    └── robotwin_bridge/
+        ├── main.py                 入口
+        ├── server.py               服务端桥接
+        ├── policy_client.py        推理客户端
+        ├── ws_client.py            WS/WSS 客户端
+        ├── requirements.txt        依赖清单
+        ├── start.sh                启动脚本
+        ├── models/                 模型适配层
+        │   ├── __init__.py         注册表
+        │   └── cloudrobo_wm.py     格式转换
+        └── robotwin_cache/
+            ├── clean_seen.jsonl    clean 缓存文件
+            └── random_unseen.jsonl random 缓存文件
+```
 
 ## 4. 部署步骤
 
 ### 4.1 放置交付包
 
-建议放在 RoboTwin 根目录下，与官方代码同级：
+将 [桥接层目录](project/robotwin_bridge/) 整体复制到 RoboTwin 根目录，与官方代码同级。从 `cloudrobo-samples` 仓库根目录执行以下命令。预先将 `ROBOTWIN_ROOT` 设为已安装的 RoboTwin 根目录。
 
 ```bash
-cd $ROBOTWIN_ROOT
-# 将 robotwin_bridge/ 目录整体放入 $ROBOTWIN_ROOT/, 然后:
-pip install -r $ROBOTWIN_ROOT/robotwin_bridge/requirements.txt
+cp -R samples/simulation/official/evaluation/robotwin-policy-evaluation/project/robotwin_bridge \
+  "$ROBOTWIN_ROOT/"
+python -m pip install -r "$ROBOTWIN_ROOT/robotwin_bridge/requirements.txt"
 # 注: 若 RoboTwin 环境已含 websockets/msgpack/numpy, 可跳过此步
 # 注: robotwin_bridge/ 是独立交付包, 不要提交到 RoboTwin 官方 git 仓库;
 #     若 RoboTwin 是 git clone 的, 建议把 robotwin_bridge/ 加进 .gitignore
-chmod +x $ROBOTWIN_ROOT/robotwin_bridge/start.sh
+chmod +x "$ROBOTWIN_ROOT/robotwin_bridge/start.sh"
 ```
 
 ### 4.2 代理豁免

@@ -1,0 +1,9 @@
+id: custom-robot-onboarding
+title: 自定义机器人接入仿真
+summary: 基于 UR5e 样例准备自定义机器人本体工程并接入 CloudRobo 仿真。
+maturity: adaptation-required
+tags: [robot-assets, ur5e, simulation]
+cloudrobo_version: ""
+dependencies: [Python, ROS 2, MoveIt, ME]
+hardware: []
+maintainers: []

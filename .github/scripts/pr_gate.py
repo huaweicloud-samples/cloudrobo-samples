@@ -30,10 +30,9 @@ BLOCK_LEVEL, WARN_LEVEL, INFO_LEVEL = "阻断级", "警告级", "提示"
 SENSITIVE_WORDS = ["huawei.com", "codehub", "myhuaweicloud.com"]
 SENSITIVE_WORDS_FILE = "docs/sensitive-words.txt"  # 存在则合并追加
 
-# 全量扫描时跳过的目录（三方资产/文档/平台配置；门禁自身已迁入 .github/，随目录跳过）
-# tests/ 为门禁自身用例：SECRET_PATTERNS 正/反例样本（伪密钥/伪私钥）会误伤门禁，整体豁免
+# 扫描时跳过的目录包含 .github/，其中的门禁测试含伪密钥样本。
 SKIP_PARTS = (
-    ".git/", ".github/", ".grape/", "Assets/UrdfImporter/", "tests/",
+    ".git/", ".github/", ".grape/", "Assets/UrdfImporter/",
 )
 
 SECRET_PATTERNS = [
