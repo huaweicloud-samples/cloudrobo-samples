@@ -7,4 +7,4 @@
 *.jpeg filter=lfs diff=lfs merge=lfs -text
 # The original sample contains a pointer file without its corresponding LFS object.
 # Keep the module content unchanged while allowing the repository to be cloned.
-samples/robot-integration/robot-asset-onboarding/custom-robot/robot_ur5e/thumbnail.png -filter -diff -merge text
+samples/simulation/official/robot-assets/custom-robot-onboarding/robot_ur5e/thumbnail.png -filter -diff -merge text

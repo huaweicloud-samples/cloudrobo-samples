@@ -1,0 +1,9 @@
+id: usd-to-gltf
+title: USD 场景转换为 glTF
+summary: 使用 Isaac Sim 将 USD 场景资产转换为 ME 可导入的 glTF。
+maturity: runnable
+tags: [usd, gltf, scene-assets]
+cloudrobo_version: ""
+dependencies: [Isaac Sim 5.1.0, ME]
+hardware: [兼容 Isaac Sim 5.1.0 的 NVIDIA GPU]
+maintainers: []

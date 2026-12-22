@@ -2,7 +2,7 @@
 
 本项目基于开源ur5e机器臂提供样例工程，支持通过 `scripts/init_project.py` 一键初始化任意目标机器人的工程，完成该工程的调试后，您可在平台使用自定义本体进行全链路的仿真任务。
 `scripts`文件夹下包含调试需要使用的工具脚本，可参考指导文档执行。
-下文重点介绍 `Assets/robots/robot_ur5e/` 目录下各子模块与文件的用途。
+样例工程位于 [robot_ur5e/](robot_ur5e/)。下文重点介绍该工程内 `Assets/robots/robot_ur5e/` 目录下各子模块与文件的用途。
 
 ## 目录总览
 
@@ -242,7 +242,7 @@ python scripts/init_project.py <新机器人名>
 - `generate_robot_yaml.py` 采用半自动化：机械臂、夹爪、躯干等无法自动推导的字段会留空并打印 `[WARN]` 与 `[PARTIAL]`，不会中断生成，需手工补齐后再继续。
 
 ```bash
-cd samples/robot-integration/robot-asset-onboarding/custom-robot
+cd samples/simulation/official/robot-assets/custom-robot-onboarding
 
 python scripts/init_project.py <新机器人名>           # 1
 # 2 手工放入 MoveIt Assistant 配置包与 URDF
